@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Coordination Chemistry Notes — Structure, Bonding, Stereochemistry & Properties</title>
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#fdfaf3; --ink:#1a1e1c; --muted:#5b6560; --line:#e2ddd2;
+  --teal:#0f766e; --teal2:#ccfbf1; --amber:#b45309; --amberBg:#fef3c7; --violet:#5b21b6; --rose:#9f1239;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#111413; --surface:#1a1e1c; --surface2:#1f2422; --ink:#e8ebe9; --muted:#a8b3ad; --line:#2e3532; --teal:#2dd4bf; --teal2:#134e4a; --amber:#fbbf24; --amberBg:#422006; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family: Georgia, 'Times New Roman', serif; background:var(--bg); color:var(--ink); line-height:1.65;}
+.sans{font-family: system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 56px}
+header{padding:28px 0 8px}
+.eyebrow{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700}
+h1{font-size:34px;line-height:1.08;margin:10px 0 10px;letter-spacing:-.02em}
+@media(min-width:700px){h1{font-size:46px}}
+.lede{font-size:17px;color:var(--muted);max-width:680px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px;font-family:system-ui,sans-serif}
+.meta span{font-size:13px;border:1px solid var(--line);background:var(--surface);padding:7px 10px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(8px);padding:10px 0;border-bottom:1px solid var(--line);margin:18px -18px 0;padding-left:18px;padding-right:18px;overflow-x:auto;white-space:nowrap;font-family:system-ui,sans-serif}
+nav a{display:inline-block;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);margin-right:6px;min-height:36px}
+nav a:hover{border-color:var(--teal);color:var(--teal)}
+section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-top:18px}
+@media(min-width:700px){section{padding:26px 28px}}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px}
+h3{font-size:18px;margin:22px 0 8px}
+h2 .no{color:var(--teal);font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.1em;display:block;margin-bottom:6px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 14px}
+ul{margin:8px 0 8px 18px;padding:0}
+li{margin:6px 0}
+li::marker{color:var(--teal)}
+strong{color:var(--ink)}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px;margin:12px 0;overflow-wrap:anywhere}
+.callout{border-radius:12px;padding:14px 16px;margin:14px 0;font-size:15px}
+.callout.amber{background:var(--amberBg);border:1px solid #f59e0b33}
+.callout.teal{background:var(--teal2);border:1px solid #0f766e33}
+.grid{display:grid;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface2)}
+.card b{font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
+.tablewrap{overflow:hidden;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-family:system-ui,sans-serif}
+th{text-align:left;background:var(--surface2);padding:10px 12px;font-size:13px;letter-spacing:.03em}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+@media(max-width:640px){table{font-size:12.5px}th,td{padding:7px 8px}th{font-size:11.5px}}
+figure{margin:16px 0;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;color:#111}
+@media(prefers-color-scheme:dark){figure{background:#f8f7f2}}
+figcaption{font-family:system-ui,sans-serif;font-size:13px;color:#555;margin-top:10px;line-height:1.5}
+svg{width:100%;height:auto;display:block}
+.kbd{font-family:ui-monospace,monospace;font-size:.92em;background:var(--surface2);border:1px solid var(--line);padding:1px 5px;border-radius:6px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--surface2)}
+summary{cursor:pointer;font-weight:700;font-family:system-ui,sans-serif;min-height:36px;display:flex;align-items:center}
+footer{color:var(--muted);font-size:13.5px;font-family:system-ui,sans-serif;padding:22px 4px;line-height:1.6}
+a{color:var(--teal)}
+.two{columns:1}
+@media(min-width:700px){.two{columns:2;column-gap:28px}}
+.tag{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--amberBg);color:var(--amber);margin-left:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">15 Hours • Combined Notes • Point-wise</div>
+  <h1>Chemistry of Elements &amp; Coordination Chemistry</h1>
+  <p class="lede">Structure, bonding, stereochemistry and properties — from homoleptic / heteroleptic design and inner-transition metals to Orgel &amp; Tanabe–Sugano diagrams, MO–SALC theory, spectra, magnetism and Jahn–Teller distortion. One page, exam-ready.</p>
+  <div class="meta"><span>🧪 Elements &amp; complexes</span><span>◈ f-block</span><span>📈 Orgel / Tanabe–Sugano</span><span>🧲 Magnetism</span><span>⚡ Jahn–Teller</span></div>
+</header>
+
+<nav aria-label="Contents">
+  <a href="#elements">1 Elements</a><a href="#types">2 Complex types</a><a href="#fblock">3 f-Block</a><a href="#cft">4 CFT basics</a><a href="#orgel">5 Orgel &amp; T–S</a><a href="#mo">6 MO / SALC</a><a href="#spectra">7 Spectra</a><a href="#magnetism">8 Magnetism</a><a href="#distortion">9 Distortions</a><a href="#cfse">10 CFSE</a>
+</nav>
+
+<!-- 1 -->
+<section id="elements">
+  <h2><span class="no">01 — CHEMISTRY OF ELEMENTS</span>Structural versatility &amp; what makes a compound interesting</h2>
+  <p class="sub">The syllabus starts wide on purpose: an element is not just a formula — it is structure in solution, in a crystal, and in action.</p>
+  <ul>
+    <li><strong>Structural versatility:</strong> same metal + ligand set can give monomers, dimers, clusters, chains, layers and 3D frameworks — by changing bridge, solvent, pH, temperature, counter ion and crystallisation.</li>
+    <li><strong>Design &amp; synthesis:</strong> choose metal (hard / soft, oxidation state, size), ligand denticity &amp; bite angle, stoichiometry, template / counter ion. Methods: direct reaction, hydro(solvo)thermal, diffusion, electrochemical, template synthesis.</li>
+    <li><strong>Isolation &amp; characterisation:</strong> elemental analysis, IR / Raman, NMR (diamagnetic), EPR (paramagnetic), UV–Vis, mass spec, TGA, single-crystal &amp; powder XRD, magnetic susceptibility.</li>
+    <li><strong>Solution structure ≠ solid structure:</strong> a crystal may be polymeric while in solution it breaks into monomers; check by conductivity, molecular weight, NMR / UV–Vis in solution — never assume.</li>
+    <li><strong>Molecular aggregates:</strong> H-bonding, π–π stacking, metallophilic (e.g. Au···Au) and van der Waals contacts assemble discrete complexes into dimers / aggregates with new properties.</li>
+    <li><strong>Crystalline architecture:</strong> packing, polymorphism, solvates, supramolecular synthons — controls solubility, colour, magnetism and porosity (MOFs / coordination polymers).</li>
+    <li><strong>Properties to correlate:</strong> spectral (colour, transitions), magnetic (moment, coupling), catalytic (turnover, selectivity) — always tie back to geometry &amp; electronic structure.</li>
+    <li><strong>Applications:</strong> chemistry — catalysis, sensing, separation; biology — metalloenzymes, cisplatin, Gd MRI contrast; materials — magnets, phosphors, MOFs, pigments.</li>
+  </ul>
+  <div class="callout teal"><strong>Exam line:</strong> “Structure determines properties” — for any complex, state geometry → splitting → electron filling → colour / magnetism / reactivity. That chain answers most long questions.</div>
+</section>
+
+<!-- 2 -->
+<section id="types">
+  <h2><span class="no">02 — COMPLEX TYPES &amp; LIGANDS</span>Homoleptic, heteroleptic, nuclearity, denticity, donors &amp; bridges</h2>
+  <div class="grid">
+    <div class="card"><b>By ligand set</b><ul><li><strong>Homoleptic:</strong> one kind of ligand only — [Co(NH<sub>3</sub>)<sub>6</sub>]<sup>3+</sup>, [Ni(en)<sub>3</sub>]<sup>2+</sup></li><li><strong>Heteroleptic:</strong> ≥2 kinds — [Co(NH<sub>3</sub>)<sub>4</sub>Cl<sub>2</sub>]<sup>+</sup>, [Fe(bipy)<sub>2</sub>Cl<sub>2</sub>]</li><li>Counter ions <em>do not</em> count as ligands.</li></ul></div>
+    <div class="card"><b>By nuclearity</b><ul><li><strong>Mononuclear:</strong> 1 metal centre</li><li><strong>Homonuclear:</strong> ≥2 metals, same metal — Cu<sub>2</sub> acetate</li><li><strong>Heteronuclear:</strong> ≥2 metals, different — e.g. Fe–Mo in nitrogenase model</li><li><strong>Dimensions:</strong> 0D discrete → 1D chain → 2D layer → 3D framework</li></ul></div>
+  </div>
+  <h3>Ligands — denticity &amp; donors</h3>
+  <ul>
+    <li><strong>Monodentate:</strong> NH<sub>3</sub>, H<sub>2</sub>O, Cl<sup>−</sup>, CN<sup>−</sup>, pyridine. <strong>Bidentate:</strong> en, oxalate, bipy, acac. <strong>Polydentate:</strong> dien (3), trien (4), EDTA (6), porphyrin (4, macrocyclic).</li>
+    <li><strong>Donor atoms in syllabus:</strong> C (CO, CN<sup>−</sup>, alkyl), N (NH<sub>3</sub>, en, bipy), P (PPh<sub>3</sub>, dppe), chalcogen O / S / Se (H<sub>2</sub>O, R<sub>2</sub>S, thiolate), halogen (F<sup>−</sup>, Cl<sup>−</sup>, Br<sup>−</sup>, I<sup>−</sup>).</li>
+    <li><strong>Bridging ligands (μ):</strong> μ-Cl, μ-OH, μ-O, μ-CN, carboxylate bridges link metals — written μ<sub>2</sub>, μ<sub>3</sub> for 2, 3 metals. Bridges mediate magnetic exchange (superexchange).</li>
+    <li><strong>Ambidentate:</strong> NO<sub>2</sub><sup>−</sup> (N- vs O-), SCN<sup>−</sup> (S- vs N-), CN<sup>−</sup> — gives linkage isomerism.</li>
+    <li><strong>Chelate effect:</strong> [Ni(en)<sub>3</sub>]<sup>2+</sup> log K far larger than [Ni(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup> — mainly <strong>entropy</strong>: chelation releases more free molecules. 5- &amp; 6-membered rings most stable; macrocyclic effect is even larger (pre-organisation).</li>
+    <li><strong>Formation constant:</strong> β<sub>n</sub> = K<sub>1</sub>K<sub>2</sub>…K<sub>n</sub> for M + nL ⇌ ML<sub>n</sub>. Larger β = more stable. Depends on metal charge density, ligand basicity, chelate / macrocycle, sterics, solvent, HSAB match.</li>
+    <li><strong>Stereochemistry quick map:</strong> CN 4 — tetrahedral vs square planar; CN 6 — octahedral, cis / trans, fac / mer, Δ / Λ optical isomers for [M(AA)<sub>3</sub>].</li>
+  </ul>
+  <figure>
+    <svg viewBox="0 0 680 150" role="img" aria-label="Chelate ring and bridging ligand diagram">
+      <circle cx="110" cy="75" r="26" fill="#0f766e"/><text x="110" y="80" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Ni</text>
+      <path d="M92 55 L55 35 L55 115 L92 95 M128 55 L165 35 L165 115 L128 95" stroke="#111" fill="none" stroke-width="2"/>
+      <text x="110" y="140" text-anchor="middle" font-size="12">en chelate — 5-membered ring</text>
+      <circle cx="420" cy="75" r="24" fill="#b45309"/><text x="420" y="80" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Cu</text>
+      <circle cx="560" cy="75" r="24" fill="#b45309"/><text x="560" y="80" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Cu</text>
+      <rect x="472" y="52" width="36" height="18" fill="#ddd"/><text x="490" y="65" text-anchor="middle" font-size="11">μ-OAc</text>
+      <rect x="472" y="84" width="36" height="18" fill="#ddd"/><text x="490" y="97" text-anchor="middle" font-size="11">μ-OAc</text>
+      <text x="490" y="140" text-anchor="middle" font-size="12">Bridged homonuclear dimer — Cu₂ acetate type</text>
+    </svg>
+    <figcaption>Left: chelation — one en replaces two NH₃, entropy favours it. Right: bridging ligands hold two metals together and couple their magnetism — the key to anomalous moments in §8.</figcaption>
+  </figure>
+</section>
+
+<!-- 3 -->
+<section id="fblock">
+  <h2><span class="no">03 — INNER-TRANSITION METALS</span>Lanthanides (4f) &amp; actinides (5f)</h2>
+  <div class="tablewrap"><table>
+    <tr><th style="width:28%">Point</th><th>Lanthanides (Ln)</th><th>Actinides (An)</th></tr>
+    <tr><td><strong>Orbitals</strong></td><td>4f buried, core-like, shielded by 5s5p — ionic bonding, sharp f–f bands</td><td>5f more extended — some covalency, broader bands, early An resemble d-metals</td></tr>
+    <tr><td><strong>Common state</strong></td><td>+3 dominant; Ce<sup>4+</sup>, Eu<sup>2+</sup>, Yb<sup>2+</sup> special (f⁰ / f⁷ / f¹⁴)</td><td>+3 to +6 common early; U: +3 to +6; later An converge to +3</td></tr>
+    <tr><td><strong>Radii</strong></td><td>Ln contraction: steady fall La³⁺ → Lu³⁺, poor 4f shielding</td><td>An contraction, similar cause with 5f</td></tr>
+    <tr><td><strong>Magnetism</strong></td><td>Spin + orbital both matter; spin-only formula <em>fails</em> — use g√[J(J+1)]</td><td>Intermediate; spin–orbit large, moments often below free-ion values</td></tr>
+    <tr><td><strong>Coordination</strong></td><td>High CN 8–12, hard O-donors, labile, no strong directional CF preference</td><td>High CN too; actinyl chemistry dominates for U, Np, Pu</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Ionisation energy:</strong> I₁–I₃ relatively low (→ +3 easy); I₄ very high, so Ln<sup>4+</sup> rare except Ce (4f⁰ after loss). Pattern breaks at Eu / Yb / Gd / Lu from half-filled / full subshell stability.</li>
+    <li><strong>Electrode potential:</strong> E°(Ln³⁺/Ln) strongly negative (~ −2.3 V) — powerful reductants as metals, very stable as +3 ions in water; Eu²⁺ is a useful reductant.</li>
+    <li><strong>Metallic &amp; ionic radii:</strong> metallic radii fall irregularly (Eu, Yb anomalously large — divalent metallic bonding); ionic radii fall smoothly — basis for ion-exchange / solvent-extraction separation of Ln³⁺.</li>
+    <li><strong>Electronic peculiarities:</strong> f–f transitions Laporte-forbidden but sharp (shielded 4f barely feels ligands) — used in phosphors &amp; lasers (Eu³⁺ red, Tb³⁺ green, Nd³⁺ laser).</li>
+    <li><strong>Formation constants:</strong> increase across series with falling radius (charge density ↑); EDTA / β-diketonate complexes exploit this for separation.</li>
+  </ul>
+  <div class="callout amber"><strong>Actinyl ion — must-know:</strong> linear O=An=O, e.g. uranyl UO₂²⁺, NpO₂⁺, PuO₂²⁺. Very strong axial An=O bonds; 4–6 ligands bind only in the <em>equatorial plane</em>. Geometry is therefore pentagonal / hexagonal bipyramidal, never regular octahedral.</div>
+  <figure>
+    <svg viewBox="0 0 680 160" role="img" aria-label="Uranyl actinyl ion structure">
+      <circle cx="340" cy="80" r="28" fill="#5b21b6"/><text x="340" y="85" text-anchor="middle" fill="#fff" font-weight="700">U</text>
+      <line x1="340" y1="20" x2="340" y2="52" stroke="#111" stroke-width="3"/><line x1="340" y1="108" x2="340" y2="140" stroke="#111" stroke-width="3"/>
+      <circle cx="340" cy="14" r="12" fill="#dc2626"/><text x="340" y="18" text-anchor="middle" fill="#fff" font-size="11">O</text>
+      <circle cx="340" cy="146" r="12" fill="#dc2626"/><text x="340" y="150" text-anchor="middle" fill="#fff" font-size="11">O</text>
+      <g fill="#0f766e"><circle cx="250" cy="80" r="11"/><circle cx="285" cy="48" r="11"/><circle cx="395" cy="48" r="11"/><circle cx="430" cy="80" r="11"/><circle cx="395" cy="112" r="11"/><circle cx="285" cy="112" r="11"/></g>
+      <text x="340" y="80" text-anchor="middle" dy="-42" font-size="12">O=U=O linear • ligands equatorial only</text>
+    </svg>
+    <figcaption>Uranyl UO₂²⁺: axial oxos are inert and short; all substitution happens around the equator.</figcaption>
+  </figure>
+</section>
+
+<!-- 4 -->
+<section id="cft">
+  <h2><span class="no">04 — FUNDAMENTALS</span>Crystal field, spectrochemical series &amp; geometry</h2>
+  <ul>
+    <li><strong>Octahedral:</strong> d splits into t<sub>2g</sub> (d<sub>xy</sub>, d<sub>xz</sub>, d<sub>yz</sub> — between axes, lower) and e<sub>g</sub> (d<sub>z²</sub>, d<sub>x²−y²</sub> — on axes, higher). Gap = Δ<sub>o</sub> (10 Dq).</li>
+    <li><strong>Tetrahedral:</strong> reversed &amp; smaller — e lower, t<sub>2</sub> higher, Δ<sub>t</sub> ≈ 4/9 Δ<sub>o</sub>; almost always high-spin. <strong>Square planar:</strong> d<sub>x²−y²</sub> highest, typical for d⁸ (Ni²⁺, Pd²⁺, Pt²⁺) with strong-field ligands.</li>
+    <li><strong>Spectrochemical series (Δ ↑):</strong> I⁻ &lt; Br⁻ &lt; S²⁻ &lt; Cl⁻ &lt; F⁻ &lt; OH⁻ &lt; ox &lt; H₂O &lt; NCS⁻ &lt; NH₃ &lt; en &lt; bipy &lt; phen &lt; NO₂⁻ &lt; PPh₃ &lt; CN⁻ &lt; CO</li>
+    <li><strong>High-spin vs low-spin:</strong> if Δ<sub>o</sub> &lt; P (pairing energy) → high-spin; if Δ<sub>o</sub> &gt; P → low-spin. Only d⁴–d⁷ octahedral can choose.</li>
+    <li><strong>Factors in Δ:</strong> ligand (series above), metal charge ↑ Δ ↑, 4d &gt; 3d, 5d largest (→ almost always low-spin), geometry.</li>
+  </ul>
+  <figure>
+    <svg viewBox="0 0 680 190" role="img" aria-label="Octahedral crystal field splitting">
+      <text x="20" y="30" font-size="13" font-weight="700">Free ion</text><line x1="20" y1="90" x2="130" y2="90" stroke="#111" stroke-width="3"/><text x="20" y="110" font-size="12">all d equal</text>
+      <text x="270" y="30" font-size="13" font-weight="700">Octahedral</text>
+      <line x1="250" y1="55" x2="380" y2="55" stroke="#b45309" stroke-width="4"/><text x="390" y="60" font-size="13">e_g  +0.6 Δo</text>
+      <line x1="250" y1="125" x2="380" y2="125" stroke="#0f766e" stroke-width="4"/><text x="390" y="130" font-size="13">t₂g  −0.4 Δo</text>
+      <line x1="410" y1="58" x2="410" y2="122" stroke="#111" stroke-dasharray="4"/><text x="420" y="95" font-size="12">Δo</text>
+      <text x="520" y="30" font-size="13" font-weight="700">Tetrahedral</text>
+      <line x1="510" y1="70" x2="620" y2="70" stroke="#0f766e" stroke-width="4"/><text x="510" y="55" font-size="12">t₂ higher</text>
+      <line x1="510" y1="125" x2="620" y2="125" stroke="#b45309" stroke-width="4"/><text x="510" y="145" font-size="12">e lower • Δt ≈ 4/9 Δo</text>
+    </svg>
+    <figcaption>Octahedral vs tetrahedral splitting — reversed order, and Δt is too small to pair electrons in almost all cases.</figcaption>
+  </figure>
+  <div class="formula">CFSE (Oh) = (−0.4 × n<sub>t2g</sub> + 0.6 × n<sub>eg</sub>) Δ<sub>o</sub> &nbsp;+&nbsp; m·P &nbsp;&nbsp;|&nbsp;&nbsp; e.g. d⁶ low-spin: (−0.4×6)Δo + 2P = −2.4Δo + 2P</div>
+</section>
+
+<!-- 5 -->
+<section id="orgel">
+  <h2><span class="no">05 — ENERGY DIAGRAMS</span>Orgel &amp; Tanabe–Sugano diagrams</h2>
+  <div class="grid">
+    <div class="card"><b>Orgel diagrams</b><ul><li>Plot free-ion terms vs Δ; qualitative only</li><li><strong>Only spin-allowed, high-spin</strong> transitions</li><li>D terms: d¹, d⁴, d⁶, d⁹ &nbsp;•&nbsp; F terms: d², d³, HS d⁷, d⁸</li><li>dⁿ and d¹⁰⁻ⁿ diagrams are mirror / inverted pairs</li><li>No electron-repulsion detail — cannot get B from them</li></ul></div>
+    <div class="card"><b>Tanabe–Sugano diagrams</b><ul><li>E/B (y) vs Δ/B (x); ground term set to zero</li><li>Works for <strong>high- and low-spin, and spin-forbidden</strong> lines</li><li>Vertical line = spin crossover (ground term changes)</li><li>Slopes give transition energies; fit spectra → extract Δ<sub>o</sub> and B′</li><li>Lines curving = same-symmetry terms mixing (non-crossing rule)</li></ul></div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 680 220" role="img" aria-label="Tanabe Sugano diagram schematic for d6">
+      <line x1="60" y1="190" x2="640" y2="190" stroke="#111" stroke-width="2"/><line x1="60" y1="190" x2="60" y2="20" stroke="#111" stroke-width="2"/>
+      <text x="350" y="212" text-anchor="middle" font-size="12">Δ / B  →</text><text x="22" y="105" font-size="12" transform="rotate(-90 22 105)">E / B</text>
+      <line x1="60" y1="190" x2="640" y2="190" stroke="#0f766e" stroke-width="3"/>
+      <path d="M60 150 L340 105 L640 40" stroke="#b45309" fill="none" stroke-width="2.5"/>
+      <path d="M60 110 L340 95 L640 85" stroke="#5b21b6" fill="none" stroke-width="2.5"/>
+      <path d="M340 105 L640 150" stroke="#dc2626" fill="none" stroke-width="2.5" stroke-dasharray="5"/>
+      <line x1="340" y1="20" x2="340" y2="190" stroke="#111" stroke-dasharray="4"/>
+      <text x="348" y="32" font-size="12">crossover Δ/B ≈ 20 (d⁶)</text>
+      <text x="70" y="140" font-size="12">⁵T₂ ground (HS)</text><text x="470" y="165" font-size="12">¹A₁ ground (LS)</text>
+      <text x="470" y="55" font-size="12">excited terms</text>
+    </svg>
+    <figcaption>Schematic Tanabe–Sugano (d⁶): left of the vertical line the quintet is ground (high-spin); right of it the singlet takes over (low-spin). Real diagrams carry every term — read the ground line first.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>How to use T–S in an exam:</strong> (1) identify dⁿ &amp; ground term, (2) assign observed bands to same-spin transitions, (3) find the Δ/B where band-energy ratios match experiment, (4) read E/B → calculate B′, then Δ<sub>o</sub>.</li>
+    <li><strong>Orgel trap:</strong> Orgel cannot explain weak sharp bands (spin-forbidden) or low-spin spectra — switch to Tanabe–Sugano.</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section id="mo">
+  <h2><span class="no">06 — LIGAND FIELD &amp; MO THEORY</span>SALCs, σ &amp; π bonding</h2>
+  <ul>
+    <li><strong>SALC rule:</strong> Symmetry-Adapted Linear Combinations of ligand orbitals mix <em>only</em> with metal orbitals of the <strong>same symmetry label</strong> (same irrep in O<sub>h</sub>).</li>
+    <li><strong>Octahedral σ framework:</strong> ligand σ SALCs = a<sub>1g</sub> + e<sub>g</sub> + t<sub>1u</sub>. They match metal 4s (a<sub>1g</sub>), 3d e<sub>g</sub> (d<sub>z²</sub>, d<sub>x²−y²</sub>), and 4p (t<sub>1u</sub>). Metal t<sub>2g</sub> has <strong>no σ partner → non-bonding in σ-only LFT</strong>.</li>
+    <li><strong>π effects change everything:</strong> π-donor ligands (Cl⁻, OH⁻) push t<sub>2g</sub> up → Δ<sub>o</sub> falls. π-acceptor ligands (CO, CN⁻, bipy) pull t<sub>2g</sub> down by back-bonding → Δ<sub>o</sub> rises. This <em>explains</em> the spectrochemical series — CFT alone cannot.</li>
+    <li><strong>MO ordering (Oh, σ-only):</strong> bonding a<sub>1g</sub>/e<sub>g</sub>/t<sub>1u</sub> (mostly ligand) → non-bonding t<sub>2g</sub> → antibonding e<sub>g</sub>* — the gap t<sub>2g</sub> → e<sub>g</sub>* <em>is</em> Δ<sub>o</sub>.</li>
+    <li><strong>18-electron / back-bonding link:</strong> M→CO π* back-donation shortens M–C, lengthens C–O, lowers ν(CO) in IR — a measurable proof of the MO picture.</li>
+  </ul>
+  <figure>
+    <svg viewBox="0 0 680 200" role="img" aria-label="Octahedral MO diagram schematic">
+      <text x="30" y="25" font-size="12" font-weight="700">Metal</text><text x="300" y="25" font-size="12" font-weight="700">MO (Oh)</text><text x="570" y="25" font-size="12" font-weight="700">Ligand SALCs</text>
+      <line x1="20" y1="60" x2="110" y2="60" stroke="#111" stroke-width="3"/><text x="20" y="50" font-size="11">eg (d)</text>
+      <line x1="20" y1="110" x2="110" y2="110" stroke="#111" stroke-width="3"/><text x="20" y="100" font-size="11">t2g (d)</text>
+      <line x1="280" y1="45" x2="390" y2="45" stroke="#dc2626" stroke-width="3"/><text x="395" y="48" font-size="11">eg*  ← Δo →</text>
+      <line x1="280" y1="110" x2="390" y2="110" stroke="#0f766e" stroke-width="3"/><text x="395" y="113" font-size="11">t2g (non-bonding, σ-only)</text>
+      <line x1="280" y1="165" x2="390" y2="165" stroke="#5b21b6" stroke-width="3"/><text x="395" y="168" font-size="11">eg / a1g / t1u bonding</text>
+      <line x1="550" y1="150" x2="640" y2="150" stroke="#111" stroke-width="3"/><text x="550" y="140" font-size="11">σ SALCs: a1g+eg+t1u</text>
+      <path d="M110 60 L280 45 M110 60 L280 165 M550 150 L390 165" stroke="#999" fill="none"/>
+    </svg>
+    <figcaption>Octahedral MO schematic: e<sub>g</sub> mixes with σ SALCs and splits into bonding / antibonding; t<sub>2g</sub> stays non-bonding until π ligands are included.</figcaption>
+  </figure>
+</section>
+
+<!-- 7 -->
+<section id="spectra">
+  <h2><span class="no">07 — ELECTRONIC SPECTRA</span>Racah, nephelauxetic effect, selection rules &amp; intensity</h2>
+  <ul>
+    <li><strong>Racah parameters A, B, C:</strong> measure inter-electronic repulsion. B (and C ≈ 4B) set term separations. In a complex B′ &lt; free-ion B₀ because d-cloud expands onto ligands.</li>
+    <li><strong>Nephelauxetic effect:</strong> β = B′ / B₀. β &lt; 1 always; smaller β = more covalency / cloud expansion. Series (β ↓): F⁻ &gt; H₂O &gt; NH₃ &gt; en &gt; NCS⁻ &gt; Cl⁻ &gt; CN⁻ &gt; Br⁻ &gt; I⁻. Jørgensen: 1 − β = h(ligand) × k(metal).</li>
+    <li><strong>Selection rules:</strong> spin rule ΔS = 0; Laporte rule — in centrosymmetric complexes g→g d–d transitions are forbidden. Both are <em>relaxed</em>, not absolute — that is why bands appear at all.</li>
+    <li><strong>Vibronic coupling:</strong> an odd (u) vibration temporarily removes the inversion centre, mixing p character into d states → Laporte partially allowed. Consequence: band intensity <strong>increases with temperature</strong>.</li>
+    <li><strong>Band broadening:</strong> (a) vibronic progression / Franck–Condon, (b) spin–orbit splitting, (c) Jahn–Teller splitting, (d) several overlapping transitions, (e) solvent / site inhomogeneity. Broad band ≠ single transition — always consider splitting.</li>
+    <li><strong>Spin–orbit coupling:</strong> mixes states of different S, relaxing ΔS = 0 — spin-forbidden bands gain weak intensity. Effect grows with heavy metals (4d / 5d, lanthanides) — ζ increases sharply down a group.</li>
+    <li><strong>Spin-forbidden transitions:</strong> e.g. HS d⁵ Mn²⁺ — all d–d bands spin-forbidden → very pale pink, ε &lt; 1. Sharp, weak bands in T–S diagrams (horizontal lines, E independent of Δ).</li>
+    <li><strong>Intensity stealing:</strong> a weak forbidden band close in energy &amp; same symmetry as a strong allowed (often charge-transfer) band borrows its intensity by mixing — explains unexpectedly intense “forbidden” bands near CT edges.</li>
+    <li><strong>Typical intensities (ε, M⁻¹cm⁻¹):</strong> spin- &amp; Laporte-forbidden 0.01–1 • spin-allowed Laporte-forbidden (Oh d–d) 5–100 • non-centrosymmetric (Td) 100–1000 • charge transfer 10³–10⁵.</li>
+    <li><strong>Charge transfer:</strong> LMCT (ligand → metal, oxidising metal + reducing ligand, e.g. MnO₄⁻ purple) and MLCT (metal → ligand, e.g. [Ru(bipy)₃]²⁺) — fully allowed, intense, often dominate colour.</li>
+  </ul>
+  <div class="formula">β = B′<sub>complex</sub> / B<sub>free ion</sub> &nbsp;&nbsp;•&nbsp;&nbsp; β = 1 ionic limit &nbsp;•&nbsp;&nbsp; β ≈ 0.6–0.8 strongly covalent (CN⁻, S-donors)</div>
+</section>
+
+<!-- 8 -->
+<section id="magnetism">
+  <h2><span class="no">08 — MAGNETIC PROPERTIES</span>Moments, anomalies &amp; coupling</h2>
+  <div class="formula">Spin-only: μ<sub>s</sub> = √[n(n+2)] BM &nbsp;•&nbsp; n=1 → 1.73 &nbsp;•&nbsp; n=2 → 2.83 &nbsp;•&nbsp; n=3 → 3.87 &nbsp;•&nbsp; n=4 → 4.90 &nbsp;•&nbsp; n=5 → 5.92 &nbsp;&nbsp;|&nbsp;&nbsp; μ<sub>eff</sub> = 2.828 √(χ<sub>M</sub>·T)</div>
+  <ul>
+    <li><strong>When spin-only works:</strong> A or E ground terms (orbital angular momentum quenched) — e.g. HS d⁵, d³, d⁸ roughly. <strong>When it fails:</strong> T ground terms retain orbital contribution → μ<sub>eff</sub> &gt; spin-only (e.g. HS Co²⁺ d⁷, obs. 4.4–5.2 vs 3.87 BM).</li>
+    <li><strong>Anomalous moment:</strong> μ<sub>eff</sub> differs from any single-ion prediction because of coupling / equilibrium — e.g. temperature-dependent HS ⇌ LS, or antiferromagnetic dimers.</li>
+    <li><strong>Subnormal moment — classic:</strong> copper(II) acetate, ~1.4 BM per Cu at RT vs 1.73 expected. Cause: two Cu²⁺ coupled antiferromagnetically through acetate bridges (direct / superexchange), singlet ground state populated on cooling → μ falls with T.</li>
+    <li><strong>Ferromagnetic vs antiferromagnetic:</strong> parallel alignment ↑ moment; antiparallel ↓ moment. Superexchange via bridging O²⁻ / F⁻ (M–O–M angle matters — Goodenough–Kanamori rules).</li>
+    <li><strong>Temperature laws:</strong> Curie χ = C/T; Curie–Weiss χ = C/(T − θ), θ &gt; 0 ferro, θ &lt; 0 antiferro interaction.</li>
+    <li><strong>Spin crossover (SCO):</strong> d⁴–d⁷ with Δ ≈ P (often Fe²⁺ d⁶ with N-donors): LS (S=0) ⇌ HS (S=2) on heating / light (LIESST) — moment, colour and bond lengths (~0.2 Å longer in HS) all jump.</li>
+    <li><strong>Lowering of symmetry effect:</strong> distortion splits T terms → quenches orbital contribution → moment moves toward spin-only value.</li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section id="distortion">
+  <h2><span class="no">09 — DISTORTIONS &amp; SYMMETRY LOWERING</span>Jahn–Teller, Renner–Teller, steric &amp; electronic effects</h2>
+  <div class="callout teal"><strong>Jahn–Teller theorem:</strong> any non-linear molecule in a spatially degenerate electronic state will distort to remove the degeneracy and lower its energy. It predicts <em>that</em> a distortion occurs — not whether it is elongation or compression.</div>
+  <div class="tablewrap"><table>
+    <tr><th>Strength</th><th>Uneven set</th><th>Configurations (Oh)</th><th>Example</th></tr>
+    <tr><td><strong>Strong JT</strong></td><td>e<sub>g</sub> (points at ligands)</td><td>HS d⁴, LS d⁷, d⁹</td><td>[Cu(H₂O)₆]²⁺, [MnF₆]³⁻</td></tr>
+    <tr><td><strong>Weak JT</strong></td><td>t<sub>2g</sub> (between ligands)</td><td>d¹, d², LS d⁴, LS d⁵, HS d⁶</td><td>[Ti(H₂O)₆]³⁺ — slight</td></tr>
+    <tr><td><strong>No JT</strong></td><td>evenly filled</td><td>d³, HS d⁵, LS d⁶, d⁸, d¹⁰</td><td>[Cr(NH₃)₆]³⁺ regular</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>[Cu(H₂O)₆]²⁺ (d⁹):</strong> tetragonal elongation — 4 short Cu–O ≈ 2.0 Å, 2 long ≈ 2.3–2.4 Å; O<sub>h</sub> → D<sub>4h</sub>; e<sub>g</sub> splits, unpaired electron in d<sub>x²−y²</sub>; net stabilisation δ/2. Elongation commoner than compression (anharmonicity / ligand repulsion).</li>
+    <li><strong>Spectroscopic consequence:</strong> tetragonal splitting gives several close d–d transitions → one <strong>broad, asymmetric band</strong> for Cu²⁺ instead of a sharp peak.</li>
+    <li><strong>Dynamic JT:</strong> distortion hops between equivalent axes faster than measurement — appears regular by XRD / averaged, but spectroscopy / EPR at low T can freeze it out.</li>
+    <li><strong>Renner–Teller effect:</strong> the linear-molecule analogue — a degenerate Π (or Δ) state splits on bending (e.g. excited CO₂, NH₂). Linear molecules are <em>exempt from first-order JT</em>; [Ag(NH₃)₂]⁺ does not JT-distort, it Renner–Teller bends in degenerate excited states.</li>
+    <li><strong>Lowering of symmetry — general:</strong> any descent O<sub>h</sub> → D<sub>4h</sub> → C<sub>2v</sub> splits degenerate levels (T → A + E, E → A + B), removes Laporte centre if symmetry loses inversion (intensity ↑), and can turn forbidden bands allowed.</li>
+    <li><strong>Steric effects:</strong> bulky ligands force lower CN / distorted angles (e.g. 2 bulky phosphines favour tetrahedral), lengthen bonds, lower Δ — sterics can override electronic preference.</li>
+    <li><strong>Chelate conformation:</strong> en rings pucker δ / λ; [M(en)₃] Δ / Λ propeller chirality comes from ring conformations (lel / ob). Congregator / macrocycle pre-organisation locks conformation → selectivity &amp; stability.</li>
+    <li><strong>Structural equilibrium &amp; implication:</strong> e.g. tetrahedral ⇌ square planar (Ni²⁺), monomer ⇌ dimer, spin-state equilibrium — spectra &amp; magnetism are population averages; variable-temperature studies separate them.</li>
+  </ul>
+  <figure>
+    <svg viewBox="0 0 680 170" role="img" aria-label="Jahn Teller tetragonal elongation of copper hexaaqua">
+      <circle cx="200" cy="85" r="24" fill="#b45309"/><text x="200" y="90" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">Cu²⁺</text>
+      <g fill="#0ea5e9"><circle cx="200" cy="22" r="12"/><circle cx="200" cy="148" r="12"/><circle cx="130" cy="85" r="12"/><circle cx="270" cy="85" r="12"/></g>
+      <text x="200" y="170" text-anchor="middle" font-size="12">elongated: axial long (~2.35 Å)</text>
+      <text x="470" y="35" font-size="13" font-weight="700">eg splitting in D₄h</text>
+      <line x1="430" y1="70" x2="560" y2="70" stroke="#dc2626" stroke-width="3"/><text x="568" y="74" font-size="12">dx²−y² (↑, 1 e⁻)</text>
+      <line x1="430" y1="115" x2="560" y2="115" stroke="#0f766e" stroke-width="3"/><text x="568" y="119" font-size="12">dz² (↓, 2 e⁻)</text>
+      <text x="430" y="150" font-size="12">net gain = δ/2</text>
+    </svg>
+    <figcaption>Jahn–Teller elongation in d⁹: axial ligands move out, d<sub>z²</sub> drops, d<sub>x²−y²</sub> rises — degeneracy removed, energy lowered.</figcaption>
+  </figure>
+</section>
+
+<!-- 10 -->
+<section id="cfse">
+  <h2><span class="no">10 — CFSE ↔ SPECTROSCOPY</span>Correlations, formula bank &amp; exam traps</h2>
+  <ul>
+    <li><strong>Colour ↔ Δ:</strong> absorbed energy = Δ (for d¹: ν = Δ<sub>o</sub> directly). [Ti(H₂O)₆]³⁺ purple, λ<sub>max</sub> ~498 nm → Δ<sub>o</sub> ≈ 20,100 cm⁻¹. Stronger field → absorption shifts to blue → colour shifts to red / orange.</li>
+    <li><strong>CFSE trends explain:</strong> hydration enthalpies (double-hump curve), lattice energies, spinel site preferences (normal vs inverse), ionic radii (HS larger than LS), lability (low CFSE loss in transition state = labile).</li>
+    <li><strong>Double-hump:</strong> plot ΔH<sub>hyd</sub> vs dⁿ — peaks at d³ &amp; d⁸ after correcting for the smooth Ca²⁺–Zn²⁺ baseline; the hump height = CFSE.</li>
+    <li><strong>Spectrochemical position from spectra:</strong> measure band, get Δ<sub>o</sub>, rank ligand — spectroscopy is how the series was built.</li>
+  </ul>
+  <h3>Formula bank</h3>
+  <div class="two sans" style="font-size:14.5px">
+    <p>• CFSE(Oh) = (−0.4 n<sub>t2g</sub> + 0.6 n<sub>eg</sub>)Δ<sub>o</sub> + mP<br>• CFSE(Td) = (−0.6 n<sub>e</sub> + 0.4 n<sub>t2</sub>)Δ<sub>t</sub><br>• Δ<sub>t</sub> = 4/9 Δ<sub>o</sub><br>• μ<sub>s</sub> = √[n(n+2)] BM</p>
+    <p>• β = B′/B₀ (nephelauxetic ratio)<br>• 1 − β = h·k (Jørgensen)<br>• μ<sub>eff</sub> = 2.828√(χ<sub>M</sub>T)<br>• β<sub>n</sub> = K₁K₂…K<sub>n</sub> (overall formation)</p>
+  </div>
+  <details><summary>⚠ Exam traps — tap to open</summary>
+    <ul>
+      <li>Orgel = high-spin, spin-allowed only. Any low-spin / spin-forbidden question needs Tanabe–Sugano.</li>
+      <li>Spin-only formula fails for lanthanides and for T-term ions (Co²⁺) — say why, don’t just calculate.</li>
+      <li>Cu²⁺ acetate subnormal moment is <em>coupling</em>, not low-spin Cu²⁺ — d⁹ cannot be low-spin in that sense.</li>
+      <li>JT needs <em>uneven</em> degenerate set: d⁸ octahedral is NOT strong JT (e<sub>g</sub>² is even).</li>
+      <li>Linear molecules: no first-order JT — answer Renner–Teller.</li>
+      <li>Nephelauxetic β &lt; 1 means B′ fell — more covalency, not more ionic.</li>
+      <li>Tetrahedral Δ is small — “low-spin tetrahedral” is essentially never the answer.</li>
+    </ul>
+  </details>
+  <details><summary>Sources used for these notes</summary>
+    <p style="font-size:14px">LibreTexts — Orgel Diagrams, Ligand Field Theory &amp; SALC method; Wikipedia — Tanabe–Sugano diagram; IGNOU eGyanKosh Unit 13 — Magnetism of d-metal complexes; OpenStax Chemistry 19.3 — Spectroscopic &amp; Magnetic Properties; HG College f-block notes; ABC Chemistry — Actinide Chemistry. Full links were in the source list shared before this page.</p>
+  </details>
+</section>
+
+<footer>
+  Combined notes for the 15-hour module: Chemistry of Elements + Coordination Chemistry — Structure, Bonding, Stereochemistry &amp; Properties. Point-wise revision page — diagrams are schematics for learning (Tanabe–Sugano &amp; MO drawings are simplified, not to scale). Best used alongside the linked source notes for worked numericals.
+</footer>
+</div>
+<script>
+document.querySelectorAll('nav a').forEach(function(a){
+  a.addEventListener('click',function(){ document.querySelectorAll('nav a').forEach(function(x){x.style.borderColor='';x.style.color=''}); a.style.borderColor='var(--teal)'; a.style.color='var(--teal)'; });
+});
+</script>
+</body>
+</html>
